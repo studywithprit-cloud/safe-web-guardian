@@ -1,25 +1,7 @@
-# SafeWeb Research Prototype
+# SafeWeb Guardian
 
-An early experiment connecting a browser popup to a text classification API.
+A local reading aid for reviewing pasted text. It counts whitespace-separated words and distinct URL strings, and highlights a few English urgency phrases. The result is a checklist for further reading. It cannot determine truth or validate a source.
 
-**Python · FastAPI · Browser extension**
+Load the repository root as an unpacked Chromium extension or open extension/popup/popup.html for a browser preview. Paste a sample containing “act now” and a repeated URL. Review should show an urgency reminder and one distinct link. Clear removes the passage.
 
-## How it works
-
-The backend defines `POST /analyze`. The classifier references local model assets. The extension folder contains a popup and incomplete browser integration.
-
-## Inspect the project
-
-Use Python to check the backend source without loading weights or sending page content.
-
-```powershell
-python -m py_compile backend/app.py backend/model/classifier.py
-```
-
-## What to check
-
-Trace how a sample string would move from the popup into the request handler. Check that missing model files produce a clear error before enabling live use.
-
-## Scope and limitations
-
-The dependency list, extension manifest, scripts and trained model are incomplete. Classification quality has not been established.
+The active manifest requests no permissions. No page text is collected. The separate research scripts, old content scripts and untrained backend are disconnected from this popup. Keep them disabled pending review.

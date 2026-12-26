@@ -1,6 +1,25 @@
-chrome.tabs.query({ active: true, currentWindow: true }, (tabs) => {
-    chrome.tabs.sendMessage(tabs[0].id, { action: "status" }, (response) => {
-        document.getElementById("result").innerText =
-            response ? response : "No data";
-    });
-});
+const input = document.querySelector("#text");
+const result = document.querySelector("#result");
+document.querySelector("#check").onclick = () => {
+  const text = input.value.trim();
+  if (!text) {
+    result.textContent = "Paste a passage first.";
+    input.focus();
+    return;
+  }
+  const words = text.split(/\s+/).length;
+  const links = new Set(text.match(/https?:\/\/[^\s<>"']+/gi) || []);
+  const urgency = /\b(act now|share immediately|urgent|last chance)\b/i.test(text);
+  result.textContent = [
+    words + " words. " + links.size + " distinct web links.",
+    links.size ? "Check the author and date of each source." : "Look for an original source.",
+    urgency ? "Urgency language detected. Take time to verify the claim." : "",
+    "Compare with independent reporting."
+  ].filter(Boolean).join(" ");
+};
+input.oninput = () => { result.textContent = ""; };
+document.querySelector("#clear").onclick = () => {
+  input.value = "";
+  result.textContent = "";
+  input.focus();
+};
