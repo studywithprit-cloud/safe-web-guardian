@@ -18,7 +18,7 @@ document.querySelector("#check").onclick = () => {
   }
   const urgency = /\b(act now|share immediately|urgent|last chance)\b/i.test(text);
   result.textContent = [
-    words + " words. " + links.size + " distinct web links.",
+    words + (words === 1 ? " word. " : " words. ") + links.size + (links.size === 1 ? " distinct web link." : " distinct web links."),
     links.size ? "Check the author and date of each source." : "Look for an original source.",
     urgency ? "Urgency language detected. Take time to verify the claim." : "",
     "Compare with independent reporting."

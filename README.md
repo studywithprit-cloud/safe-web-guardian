@@ -9,3 +9,5 @@ The active manifest requests no permissions. No page text is collected. The sepa
 ## Normalize repeated links in pasted text
 
 Repeated web links with different fragments count once. Query strings remain distinct. No links are opened.
+
+The optional backend is disabled by default. The popup works without it. Leave ENABLE_RESEARCH_MODEL unset. The research model and explanation code are unvalidated.

@@ -21,4 +21,4 @@ function highlightContent(label) {
     }
 }
 
-analyzePage();
+// Archived experiment. Never collect page text automatically.
