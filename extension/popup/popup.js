@@ -8,7 +8,14 @@ document.querySelector("#check").onclick = () => {
     return;
   }
   const words = text.split(/\s+/).length;
-  const links = new Set(text.match(/https?:\/\/[^\s<>"']+/gi) || []);
+  const links = new Set();
+  for (const raw of text.match(/https?:\/\/[^\s<>"']+/gi) || []) {
+    try {
+      const url = new URL(raw.replace(/[.,;!?]+$/, ""));
+      url.hash = "";
+      links.add(url.href);
+    } catch { /* Skip incomplete addresses. */ }
+  }
   const urgency = /\b(act now|share immediately|urgent|last chance)\b/i.test(text);
   result.textContent = [
     words + " words. " + links.size + " distinct web links.",
